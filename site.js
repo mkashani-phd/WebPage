@@ -150,7 +150,7 @@ document.querySelectorAll('#main [data-track]').forEach((el, i) => {
 });
 
 /* ---------- Reveal-on-scroll ---------- */
-const REVEAL_SEL = '.interest-card, .edu-item, .exp-item, .pub-item, .award-item, .skill-group, .news-item, .talk-card, .hobby-card';
+const REVEAL_SEL = '.interest-card, .edu-item, .exp-item, .pub-item, .award-item, .cert-card, .skill-group, .news-item, .talk-card, .hobby-card';
 
 const revealObserver = new IntersectionObserver(entries => {
   entries.filter(e => e.isIntersecting).forEach((e, i) => {
