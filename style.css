@@ -1140,20 +1140,23 @@ section { padding: 5rem 2.5rem; }
   border-radius: 6px;
 }
 
-.edu-diploma {
+.edu-body-diploma {
   display: flex;
-  align-items: flex-end;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-top: 1rem;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.edu-main {
+  flex: 1;
+  min-width: 0;
 }
 
 .edu-diploma-thumb {
   display: block;
-  width: 220px;
-  max-width: 100%;
+  flex-shrink: 0;
+  width: 160px;
   border: 1px solid var(--line-2);
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
   background: #fff;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -1174,8 +1177,9 @@ section { padding: 5rem 2.5rem; }
 
 .edu-diploma-actions {
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
 }
 
 .edu-diploma-link {
@@ -1642,6 +1646,8 @@ section { padding: 5rem 2.5rem; }
   object-fit: cover;
   transition: transform 0.3s ease;
 }
+
+.pub-figure-contain { object-fit: contain; padding: 4px; }
 
 .pub-item-featured:hover .pub-figure { transform: scale(1.05); }
 
@@ -2125,6 +2131,9 @@ body.in-content .track-dock {
   }
 
   .pub-figure-wrap { display: none; }
+
+  .edu-body-diploma { flex-direction: column; gap: 1rem; }
+  .edu-diploma-thumb { width: 200px; max-width: 100%; }
 
   .interests-grid,
   .skills-grid,
