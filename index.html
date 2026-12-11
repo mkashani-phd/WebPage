@@ -110,12 +110,12 @@
         <svg class="road" id="road" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMax meet" aria-hidden="false">
           <defs>
             <linearGradient id="g-trunk" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stop-color="#1c2638"/>
-              <stop offset="1" stop-color="#101827"/>
+              <stop offset="0" stop-color="#1d1e23"/>
+              <stop offset="1" stop-color="#111215"/>
             </linearGradient>
             <radialGradient id="g-horizon" cx="0.5" cy="0.5" r="0.5">
-              <stop offset="0" stop-color="#93c5fd" stop-opacity="0.22"/>
-              <stop offset="1" stop-color="#93c5fd" stop-opacity="0"/>
+              <stop offset="0" stop-color="#2dacf9" stop-opacity="0.22"/>
+              <stop offset="1" stop-color="#2dacf9" stop-opacity="0"/>
             </radialGradient>
             <clipPath id="trunk-clip">
               <rect id="trunk-clip-rect" x="0" y="800" width="1000" height="0"/>
@@ -206,6 +206,8 @@
 
   <!-- ======== CONTENT ======== -->
   <div class="content" id="content">
+    <div class="story-bg" id="story-bg" aria-hidden="true"></div>
+    <p class="story-caption" id="story-caption" aria-hidden="true"></p>
     <div class="content-road" aria-hidden="true">
       <div class="content-road-fill" id="content-road-fill">
         <span class="lane lane-quantum"></span><span class="lane lane-rf"></span><span class="lane lane-embedded"></span>
@@ -343,14 +345,10 @@
       <h2 class="section-title">Experience</h2>
       <div class="section-divider"></div>
 
-      <div class="exp-tabs">
-        <button class="exp-tab active" data-panel="research-exp" onclick="showTab('research-exp', this)">Research</button>
-        <button class="exp-tab" data-panel="industry-exp" onclick="showTab('industry-exp', this)">Industry</button>
-        <button class="exp-tab" data-panel="teaching-exp" onclick="showTab('teaching-exp', this)">Teaching</button>
-      </div>
 
       <!-- Research -->
-      <div id="research-exp" class="exp-panel active">
+      <div id="research-exp" class="exp-panel">
+        <h3 class="exp-group-title">Research</h3>
 
         <div id="exp-quantum" data-track="quantum embedded" class="exp-item exp-item-with-photo">
           <div class="exp-main">
@@ -435,6 +433,7 @@
 
       <!-- Industry -->
       <div id="industry-exp" class="exp-panel">
+        <h3 class="exp-group-title">Industry</h3>
         <div id="exp-corteva" data-track="embedded rf" class="exp-item exp-item-with-photo">
           <div class="exp-main">
             <div class="exp-header">
@@ -459,6 +458,7 @@
 
       <!-- Teaching -->
       <div id="teaching-exp" class="exp-panel">
+        <h3 class="exp-group-title">Teaching</h3>
         <div data-track="all" class="exp-item">
           <div class="exp-header">
             <div class="exp-meta">
@@ -1227,6 +1227,7 @@
   </footer>
 
   <script src="site.js"></script>
+  <script src="story.js"></script>
 
 </body>
 </html>

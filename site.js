@@ -13,7 +13,7 @@ const TRACKS = {
     kicker: 'You kept walking',
     heading: 'All three paths',
     desc: 'Everything I work on across quantum, RF & security and embedded systems. The coloured tags show which field each item belongs to.',
-    color: '#93c5fd',
+    color: '#ff5a4f',
     cv: 'MohKashani_CV.pdf',
     resume: 'Resume.docx.pdf',
     order: ['education', 'experience', 'media', 'research', 'skills', 'publications', 'projects', 'awards', 'talks', 'hobbies'],
@@ -23,7 +23,7 @@ const TRACKS = {
     kicker: 'Path 1 of 3',
     heading: 'Quantum',
     desc: 'Real-time control for quantum computers and networks: ARTIQ, FPGA gateware, timing across quantum nodes, and qubit calibration.',
-    color: '#a78bfa',
+    color: '#fa73da',
     cv: 'MohKashani_CV.pdf',
     resume: 'Resume.docx.pdf',
     order: ['experience', 'projects', 'research', 'skills', 'talks', 'education', 'publications', 'awards', 'media', 'hobbies'],
@@ -33,7 +33,7 @@ const TRACKS = {
     kicker: 'Path 2 of 3',
     heading: 'RF & Security',
     desc: 'RF fingerprinting, physical-layer security and secure wireless protocols, from SDR measurements in an anechoic chamber to deep learning.',
-    color: '#22d3ee',
+    color: '#2dacf9',
     cv: 'MohKashani_CV.pdf',
     resume: 'Resume.docx.pdf',
     order: ['experience', 'publications', 'research', 'media', 'talks', 'skills', 'awards', 'education', 'projects', 'hobbies'],
@@ -43,7 +43,7 @@ const TRACKS = {
     kicker: 'Path 3 of 3',
     heading: 'Embedded',
     desc: 'Firmware, FPGA and PCB design for devices that ship: RFID boards in the field, custom radio stacks, and AI running on the device.',
-    color: '#34d399',
+    color: '#7ce95a',
     cv: 'MohKashani_CV.pdf',
     resume: 'Resume.docx.pdf',
     order: ['projects', 'experience', 'skills', 'research', 'education', 'publications', 'talks', 'awards', 'media', 'hobbies'],
@@ -74,13 +74,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
 const ease = t => 1 - (1 - t) ** 3;
 
-/* ---------- Experience tabs & mobile menu ---------- */
-function showTab(id, btn) {
-  document.querySelectorAll('.exp-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.exp-tab').forEach(b => b.classList.remove('active'));
-  $(id).classList.add('active');
-  btn.classList.add('active');
-}
+/* ---------- Mobile menu ---------- */
 
 function toggleMenu() {
   navList.classList.toggle('open');
@@ -239,14 +233,7 @@ function applyTrack(track, instant) {
     group.dataset.on = items.filter(el => matches(el, track)).length;
   });
 
-  // 2. Experience tabs: hide tabs with nothing on this path, open the first remaining one
-  let firstTab = null;
-  document.querySelectorAll('.exp-tab').forEach(tab => {
-    const empty = $(tab.dataset.panel).dataset.on === '0';
-    tab.classList.toggle('track-hidden', empty);
-    if (!empty && !firstTab) firstTab = tab;
-  });
-  if (firstTab) showTab(firstTab.dataset.panel, firstTab);
+  // 2. Experience groups with nothing on this path hide via CSS ([data-on="0"])
 
   // 3. Reorder sections (and nav links) for this path; hide empty ones
   cfg.order.forEach(id => {
@@ -496,7 +483,7 @@ window.addEventListener('resize', onScroll);
 (function introCanvas() {
   const canvas = $('intro-canvas');
   const ctx = canvas.getContext('2d');
-  const COLORS = ['167,139,250', '34,211,238', '52,211,153'];
+  const COLORS = ['250,115,218', '45,172,249', '124,233,90'];
   let w = 0, h = 0, nodes = [], running = false;
   const rand = (a, b) => a + Math.random() * (b - a);
 
