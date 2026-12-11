@@ -572,9 +572,15 @@ body.in-content #navbar { transform: none; }
 
 .branch-road {
   fill: color-mix(in srgb, var(--bc) 16%, #0f1726);
+  transition: fill 0.3s, filter 0.3s;
+}
+
+/* Only the two sides of each lane are outlined, so nothing is drawn across the fork */
+.branch-edge {
+  fill: none;
   stroke: color-mix(in srgb, var(--bc) 70%, transparent);
   stroke-width: 1.5;
-  transition: fill 0.3s, filter 0.3s;
+  stroke-linejoin: round;
 }
 
 .branch-dash {
