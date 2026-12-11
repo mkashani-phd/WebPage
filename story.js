@@ -270,7 +270,7 @@ const Story = (() => {
     ctx.restore();
   }
 
-  function drawLines(ctx, w, h, ph, L, t, focus) {
+  function drawLines(ctx, w, h, ph, L, t, focus, clear) {
     ctx.globalCompositeOperation = 'source-over';
     ctx.clearRect(0, 0, w, h);
     const dim = k => (focus && focus !== k ? 0.45 : 1);
@@ -294,12 +294,15 @@ const Story = (() => {
     shield(ctx, L.r.x, L.r.y, L.R, COL.r, ph.shield, t);
     shield(ctx, L.e.x, L.e.y, L.R, COL.e, ph.shield, t);
 
-    // Keep the reading column calm: fade the line work behind the text
+    // Keep the reading column calm: fade the line work behind the text,
+    // except during a pause, when there is no text and the drawing shows in full
+    const fade = 0.5 * (1 - clear);
+    if (fade <= 0.01) return;
     const col = Math.min(w, 1000);
     const g = ctx.createLinearGradient((w - col) / 2, 0, (w + col) / 2, 0);
     g.addColorStop(0, 'rgba(0,0,0,0)');
-    g.addColorStop(0.2, 'rgba(0,0,0,0.5)');
-    g.addColorStop(0.8, 'rgba(0,0,0,0.5)');
+    g.addColorStop(0.2, `rgba(0,0,0,${fade})`);
+    g.addColorStop(0.8, `rgba(0,0,0,${fade})`);
     g.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.globalCompositeOperation = 'destination-out';
     ctx.fillStyle = g;
@@ -313,15 +316,20 @@ const Story = (() => {
     return s;
   }
 
-  // Draw one frame: light canvas, line canvas, progress p, time t (ms)
-  function render(light, lines, w, h, p, t, focus) {
+  // Draw one frame: light canvas, line canvas, progress p, time t (ms),
+  // clear = 0..1, how far a pause (no text on screen) is in view
+  function render(light, lines, w, h, p, t, focus, clear = 0) {
     const ph = phases(p);
     const L = layout(w, h, ph);
     drawLight(light.ctx, w, h, ph, L, t, focus);
-    drawLines(lines.ctx, w, h, ph, L, t, focus);
+    drawLines(lines.ctx, w, h, ph, L, t, focus, clear);
   }
 
-  return { render, stageFor, STAGES };
+  // Progress at which each stage is fully drawn: a pause scrolled to the
+  // middle of the screen shows its stage complete
+  const STAGE_DONE = [0.16, 0.42, 0.66, 0.92];
+
+  return { render, stageFor, STAGES, STAGE_DONE };
 })();
 
 /* ---------- Wire it to the page ---------- */
@@ -354,21 +362,81 @@ const Story = (() => {
     lines.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  /* Pauses: near-empty stretches between sections where the story shows.
+     One before the first section, two through the middle, one at the end.
+     Sections are reordered when a path is chosen, so they are re-placed then. */
+  const main = document.getElementById('main');
+  const pauses = Story.STAGES.map(st => {
+    const el = document.createElement('div');
+    el.className = 'story-pause';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = `<p><span>${st.n} / 0${Story.STAGES.length}</span>${st.text}</p>`;
+    return el;
+  });
+
+  function placePauses() {
+    const secs = [...main.querySelectorAll(':scope > section:not(.track-hidden)')];
+    const n = secs.length;
+    if (!n) return;
+    main.insertBefore(pauses[0], secs[0]);
+    secs[Math.max(0, Math.round(n / 3) - 1)].after(pauses[1]);
+    secs[Math.max(0, Math.round((2 * n) / 3) - 1)].after(pauses[2]);
+    secs[n - 1].after(pauses[3]);
+  }
+
+  // Scroll position at which an element's middle sits in the middle of the screen
+  const centerAt = el => {
+    const r = el.getBoundingClientRect();
+    return r.top + scrollY + r.height / 2 - innerHeight / 2;
+  };
+
+  // Piecewise progress: start of content -> each pause -> end of content
   function progress() {
     const r = content.getBoundingClientRect();
-    return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    const start = r.top + scrollY;
+    const end = start + r.height - innerHeight;
+    const keys = [[start, 0]];
+    pauses.forEach((el, i) => {
+      if (el.isConnected) keys.push([Math.max(centerAt(el), keys[keys.length - 1][0] + 1), Story.STAGE_DONE[i]]);
+    });
+    keys.push([Math.max(end, keys[keys.length - 1][0] + innerHeight * 0.3), 1]);
+    const y = scrollY;
+    if (y <= keys[0][0]) return 0;
+    for (let i = 1; i < keys.length; i++) {
+      const [y1, p1] = keys[i], [y0, p0] = keys[i - 1];
+      if (y <= y1) return p0 + (p1 - p0) * ((y - y0) / (y1 - y0));
+    }
+    return 1;
+  }
+
+  // 1 while a pause fills the middle of the screen, fading to 0 as it leaves
+  function clearness() {
+    let c = 0;
+    pauses.forEach(el => {
+      if (!el.isConnected) return;
+      const d = Math.abs(centerAt(el) - scrollY) / (innerHeight * 0.45);
+      c = Math.max(c, 1 - d);
+    });
+    return Math.min(1, Math.max(0, c));
   }
 
   let lastStage = null;
   function frame(t) {
     const p = progress();
-    Story.render(light, lines, w, h, p, reduce ? 0 : t, document.documentElement.dataset.track || null);
+    const clear = clearness();
+    Story.render(light, lines, w, h, p, reduce ? 0 : t, document.documentElement.dataset.track || null, clear);
     const st = Story.stageFor(p);
-    if (caption && st !== lastStage) {
-      lastStage = st;
-      caption.innerHTML = `<span>${st.n}</span>${st.text}`;
+    if (caption) {
+      if (st !== lastStage) {
+        lastStage = st;
+        caption.innerHTML = `<span>${st.n}</span>${st.text}`;
+      }
+      caption.classList.toggle('dim', clear > 0.35); // the pause shows its own label
     }
   }
+
+  placePauses();
+  document.addEventListener('trackchange', () => { placePauses(); frame(performance.now()); });
 
   let visible = false, running = false;
   function loop(t) {

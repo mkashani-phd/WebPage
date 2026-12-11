@@ -873,6 +873,35 @@ body.in-content #navbar { transform: none; }
 .story-caption span { color: var(--s); margin-right: 0.7em; }
 
 body.in-content .story-caption { opacity: 1; }
+body.in-content .story-caption.dim { opacity: 0; }
+
+/* A near-empty stretch between sections so the background story can be seen */
+.story-pause {
+  min-height: 95vh;
+  min-height: 95svh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 10vh 1.5rem 0;
+  pointer-events: none;
+}
+
+.story-pause p {
+  font-family: var(--font-head);
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  text-shadow: 0 0 24px rgba(0, 0, 0, 0.8);
+}
+
+.story-pause span {
+  display: block;
+  margin-bottom: 0.4rem;
+  font: 500 0.7rem var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--s);
+}
 
 @media (max-width: 1100px) {
   .story-caption {

@@ -249,6 +249,7 @@ function applyTrack(track, instant) {
     }
   });
   navList.appendChild(navList.querySelector('a[href="#contact"]').parentElement);
+  document.dispatchEvent(new CustomEvent('trackchange', { detail: track }));
 
   // 4. Path header, CV links, chooser state
   $('path-kicker').textContent = cfg.kicker;
