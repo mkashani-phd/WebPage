@@ -50,7 +50,7 @@ html {
 
 body {
   font-family: var(--font-body);
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -58,6 +58,25 @@ body {
 }
 
 a { color: inherit; }
+
+/* Page-wide matte background: a drifting colour gradient (matte.js) under film grain */
+#matte-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#matte-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  pointer-events: none;
+  opacity: 0.24;
+  mix-blend-mode: overlay;
+}
 
 code {
   font-family: var(--font-mono);
@@ -239,8 +258,8 @@ body.in-content #navbar { transform: none; }
   justify-content: center;
   padding: 5rem 2.5rem 6rem;
   overflow: hidden;
-  /* Matte charcoal, the same finish as the contact section at the end */
-  background: linear-gradient(var(--bg-2), var(--bg));
+  /* the page-wide matte gradient (matte.js) shows through */
+  background: transparent;
 }
 
 #intro-canvas {
@@ -484,7 +503,7 @@ body.in-content #navbar { transform: none; }
 .fork {
   position: relative;
   height: 320vh;
-  background: linear-gradient(var(--bg), #060607 40%, var(--bg));
+  background: transparent;
 }
 
 .fork-stage {
@@ -820,13 +839,6 @@ body.in-content #navbar { transform: none; }
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-.story-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: var(--grain);
 }
 
 .content > :not(.story-bg):not(.content-road):not(.story-caption) {
@@ -1961,7 +1973,7 @@ section { padding: 5rem 2.5rem; }
    ============================================= */
 
 #contact {
-  background: linear-gradient(var(--bg), var(--bg-2));
+  background: transparent;
   border-top: 1px solid var(--line);
 }
 
@@ -2022,7 +2034,7 @@ footer {
   text-align: center;
   font-size: 0.8rem;
   color: var(--dim);
-  background: var(--bg-2);
+  background: rgba(0, 0, 0, 0.25);
 }
 
 /* =============================================

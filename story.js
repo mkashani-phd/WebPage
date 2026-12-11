@@ -342,19 +342,6 @@ const Story = (() => {
   const light = make('story-light');
   const lines = make('story-lines');
 
-  // Film grain, generated once and tiled with CSS
-  const grain = document.createElement('canvas');
-  grain.width = grain.height = 128;
-  const gctx = grain.getContext('2d');
-  const img = gctx.createImageData(128, 128);
-  for (let i = 0; i < img.data.length; i += 4) {
-    const v = Math.random() * 255;
-    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
-    img.data[i + 3] = 14;
-  }
-  gctx.putImageData(img, 0, 0);
-  host.style.setProperty('--grain', `url(${grain.toDataURL()})`);
-
   let w = 0, h = 0;
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
