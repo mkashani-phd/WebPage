@@ -1,11 +1,11 @@
 /* =============================================
    MATTE BACKGROUND
-   One grainy gradient behind the whole page. Large soft colour fields drift
-   slowly, and their colours change as you scroll:
-     top        deep teal into black
-     the road   indigo and plum
-     content    blue / teal / purple with a yellow-green corner
-     the end    a dark sunset (rose, coral, amber)
+   One grainy gradient behind the whole page: graphite smoke. Soft gray and
+   white light drifts over near-black, and where it sits changes as you scroll:
+     top        light curling in from the right, dark behind the name
+     the road   a soft glow on the horizon
+     content    smoke at the edges, the reading column dark
+     the end    brighter smoke behind the contact section
    Drawn on a tiny canvas (the fields are blurry anyway) and scaled up; a
    film-grain layer on top gives the matte finish.
    ============================================= */
@@ -18,43 +18,42 @@
   const SCALE = 0.16;
   const BASE = [8, 8, 10];
 
-  // Each scene: five colour fields {x, y (0..1 of viewport), r (of the larger side), c, a}.
-  // Iridescent hues: purple, magenta, coral, amber, cyan, with dark pockets left for text.
-  const P = {
-    purple: [112, 48, 214], violet: [70, 40, 150], magenta: [214, 58, 200], coral: [240, 100, 74],
-    amber: [242, 193, 78], cyan: [60, 199, 214], blue: [52, 110, 216], teal: [24, 140, 150],
-  };
+  // Each scene: five light fields {x, y (0..1 of viewport), r (of the larger side),
+  // c colour, a strength, sx stretch, rot tilt}. Graphite smoke: grays and soft white
+  // on near-black; stretched, tilted fields read as drifting smoke.
+  const P = { white: [236, 236, 240], silver: [190, 190, 198], gray: [130, 130, 138], ash: [90, 90, 96] };
   const SCENES = {
-    // dark behind the name (top-left); colour flows in from the bottom and the right
+    // dark behind the name (top-left); light curls in from the right and below
     hero: [
-      { x: 0.30, y: 1.15, r: 0.60, c: P.purple, a: 0.70 },
-      { x: 0.62, y: 0.95, r: 0.48, c: P.magenta, a: 0.55 },
-      { x: 0.88, y: 0.70, r: 0.45, c: P.coral, a: 0.50 },
-      { x: 1.05, y: 1.05, r: 0.40, c: P.amber, a: 0.50 },
-      { x: 1.05, y: 0.05, r: 0.50, c: P.cyan, a: 0.45 },
+      { x: 0.95, y: 0.30, r: 0.45, c: P.silver, a: 0.26, sx: 0.55, rot: -0.6 },
+      { x: 0.72, y: 0.95, r: 0.50, c: P.gray, a: 0.30, sx: 1.9, rot: 0.35 },
+      { x: 0.62, y: 1.08, r: 0.30, c: P.white, a: 0.30, sx: 2.6, rot: -0.25 },
+      { x: 0.05, y: 1.05, r: 0.50, c: P.ash, a: 0.28, sx: 1.4, rot: 0.2 },
+      { x: 1.05, y: -0.05, r: 0.40, c: P.gray, a: 0.20, sx: 1.2, rot: 0.8 },
     ],
+    // a soft glow on the horizon above the road
     road: [
-      { x: 0.10, y: 0.95, r: 0.60, c: P.cyan, a: 0.35 },
-      { x: 0.50, y: 0.05, r: 0.70, c: P.purple, a: 0.55 },
-      { x: 0.90, y: 0.20, r: 0.55, c: P.magenta, a: 0.38 },
-      { x: 0.85, y: 1.00, r: 0.45, c: P.coral, a: 0.30 },
-      { x: 0.05, y: 0.10, r: 0.45, c: P.violet, a: 0.45 },
+      { x: 0.50, y: 0.20, r: 0.55, c: P.silver, a: 0.18, sx: 2.2, rot: 0 },
+      { x: 0.08, y: 0.90, r: 0.45, c: P.ash, a: 0.25, sx: 1.5, rot: -0.4 },
+      { x: 0.92, y: 0.85, r: 0.45, c: P.ash, a: 0.25, sx: 1.5, rot: 0.4 },
+      { x: 0.30, y: -0.05, r: 0.40, c: P.gray, a: 0.16, sx: 1.8, rot: 0.3 },
+      { x: 0.75, y: -0.05, r: 0.40, c: P.gray, a: 0.16, sx: 1.8, rot: -0.3 },
     ],
-    // the content column stays darker: colour lives at the edges
+    // the reading column stays dark: smoke lives at the edges
     content: [
-      { x: -0.05, y: 0.15, r: 0.55, c: P.blue, a: 0.45 },
-      { x: 1.05, y: 0.10, r: 0.55, c: P.purple, a: 0.50 },
-      { x: 1.05, y: 0.85, r: 0.45, c: P.cyan, a: 0.38 },
-      { x: -0.05, y: 1.05, r: 0.45, c: P.amber, a: 0.38 },
-      { x: 0.50, y: 1.15, r: 0.45, c: P.magenta, a: 0.30 },
+      { x: -0.02, y: 0.25, r: 0.45, c: P.gray, a: 0.26, sx: 0.6, rot: 0.3 },
+      { x: 1.02, y: 0.20, r: 0.45, c: P.silver, a: 0.20, sx: 0.6, rot: -0.4 },
+      { x: 1.00, y: 0.90, r: 0.40, c: P.gray, a: 0.24, sx: 1.6, rot: 0.5 },
+      { x: 0.00, y: 1.02, r: 0.40, c: P.ash, a: 0.28, sx: 1.6, rot: -0.4 },
+      { x: 0.50, y: 1.12, r: 0.40, c: P.ash, a: 0.20, sx: 2.4, rot: 0 },
     ],
-    // a dusky sunset to close
+    // brighter smoke curling up behind the contact section
     end: [
-      { x: 0.05, y: 0.10, r: 0.55, c: P.violet, a: 0.55 },
-      { x: 0.40, y: 1.10, r: 0.55, c: P.magenta, a: 0.50 },
-      { x: 0.75, y: 0.95, r: 0.50, c: P.coral, a: 0.50 },
-      { x: 1.05, y: 0.55, r: 0.45, c: P.amber, a: 0.48 },
-      { x: 1.05, y: 0.00, r: 0.40, c: P.cyan, a: 0.40 },
+      { x: 0.80, y: 0.15, r: 0.45, c: P.white, a: 0.24, sx: 0.6, rot: -0.7 },
+      { x: 0.65, y: 0.85, r: 0.40, c: P.white, a: 0.30, sx: 2.4, rot: -0.35 },
+      { x: 0.25, y: 1.05, r: 0.50, c: P.silver, a: 0.26, sx: 1.8, rot: 0.3 },
+      { x: 0.02, y: 0.30, r: 0.40, c: P.gray, a: 0.22, sx: 0.7, rot: 0.4 },
+      { x: 1.05, y: 0.60, r: 0.40, c: P.gray, a: 0.22, sx: 1.2, rot: 0.9 },
     ],
   };
 
@@ -64,6 +63,7 @@
     const b = B[i];
     return {
       x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), r: lerp(a.r, b.r, t), a: lerp(a.a, b.a, t),
+      sx: lerp(a.sx, b.sx, t), rot: lerp(a.rot, b.rot, t),
       c: a.c.map((v, k) => lerp(v, b.c[k], t)),
     };
   });
@@ -119,13 +119,18 @@
       const dy = Math.cos(t * 0.00004 * (i + 2) + i) * 0.06;
       const x = (f.x + dx) * w, y = (f.y + dy) * h;
       const r = f.r * big * (1 + 0.08 * Math.sin(t * 0.00006 + i));
-      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
       const c = f.c.map(Math.round).join(',');
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(f.rot + Math.sin(t * 0.00003 + i) * 0.15); // smoke slowly turns
+      ctx.scale(f.sx, 1);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
       g.addColorStop(0, `rgba(${c},${f.a})`);
-      g.addColorStop(0.5, `rgba(${c},${f.a * 0.45})`);
+      g.addColorStop(0.5, `rgba(${c},${f.a * 0.4})`);
       g.addColorStop(1, `rgba(${c},0)`);
       ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillRect(-r, -r, r * 2, r * 2);
+      ctx.restore();
     });
   }
 
