@@ -69,10 +69,11 @@ a { color: inherit; }
   pointer-events: none;
 }
 
+/* Grain sits just above the colour, under all content, so photos and text stay clean */
 #matte-grain {
   position: fixed;
   inset: 0;
-  z-index: 3000;
+  z-index: -1;
   pointer-events: none;
   opacity: 0.24;
   mix-blend-mode: overlay;
