@@ -239,10 +239,8 @@ body.in-content #navbar { transform: none; }
   justify-content: center;
   padding: 5rem 2.5rem 6rem;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 72% 42%, rgba(45, 172, 249, 0.13), transparent 60%),
-    radial-gradient(ellipse at 15% 85%, rgba(255, 75, 62, 0.06), transparent 55%),
-    var(--bg);
+  /* Matte charcoal, the same finish as the contact section at the end */
+  background: linear-gradient(var(--bg-2), var(--bg));
 }
 
 #intro-canvas {
